@@ -1,0 +1,42 @@
+; rv32asm listing — pdf_switch_led.s
+; text 0x00010000  size 64
+; data 0x00010040  size 4
+; bss  0x00010050  size 0  (_bss_end 0x00010050)
+;
+; ADDR     CODE      EXPANDED                          | SOURCE
+                                                     | # PDF 슬라이드 "예제: 스위치 → LED, 카운터 증가"
+                                                     |         .equ    LEDR, 0xFF200000
+                                                     |         .equ    SW,   0xFF200040
+                                                     |         .globl  _start
+                                                     |         .text
+00010000 00040137  lui sp, 0x40                      | _start: li      sp, _stack_top
+00010004 00010113  addi sp, sp, 0                    | 
+00010008 FF200437  lui s0, 0xff200                   |         li      s0, SW
+0001000C 04040413  addi s0, s0, 64                   | 
+00010010 FF2004B7  lui s1, 0xff200                   |         li      s1, LEDR
+00010014 00048493  addi s1, s1, 0                    | 
+00010018 00000917  auipc s2, 0x0                     |         la      s2, count
+0001001C 02890913  addi s2, s2, 40                   | 
+00010020 00042503  lw a0, 0(s0)                      | main:   lw      a0, 0(s0)          # 스위치
+00010024 014000EF  jal ra, +20  # → 0x00010038       |         call    show
+00010028 00092283  lw t0, 0(s2)                      |         lw      t0, 0(s2)
+0001002C 00128293  addi t0, t0, 1                    |         addi    t0, t0, 1
+00010030 00592023  sw t0, 0(s2)                      |         sw      t0, 0(s2)          # count++
+00010034 FEDFF06F  jal zero, -20  # → 0x00010020     |         j       main
+00010038 00A4A023  sw a0, 0(s1)                      | show:   sw      a0, 0(s1)          # LED 출력
+0001003C 00008067  jalr zero, 0(ra)                  |         ret
+                                                     |         .data
+00010040 00 00 00 00                                  | count:  .word   0
+
+SYMBOLS
+  _start               00010000 T G
+  main                 00010020 T
+  show                 00010038 T
+  count                00010040 D
+  LEDR                 FF200000 =
+  SW                   FF200040 =
+  TEXT_START           00010000 = (predef)
+  _data_start          00010040 D (predef)
+  _bss_start           00010050 B (predef)
+  _bss_end             00010050 B (predef)
+  _stack_top           00040000 = (predef)
