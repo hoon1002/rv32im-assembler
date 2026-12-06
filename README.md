@@ -10,7 +10,7 @@ raw 바이너리 이미지(`.bin`)를 만드는 Two-pass 어셈블러입니다. 
 | 과제 | 최소 기능 RV32IM 어셈블러 만들기 (개인 과제) |
 | 작성자 | 이지훈 (1인) |
 | AI 사용 | 사용함 (Claude). 프롬프트와 과정은 [`docs/AI_USAGE.md`](docs/AI_USAGE.md) |
-| 동작 동영상 | 예제 1 스톱워치: (링크) · 예제 4 명령 해석기: (링크) |
+| 동작 동영상 | [예제 1 스톱워치](https://youtu.be/X0038NKkfek) · [예제 4 명령 해석기](https://youtu.be/IKJhXWDDnm4) |
 | 검증 결과 | 예제 4개 오류 없이 어셈블 · CPUlator 실행 확인, llvm-mc 교차 검증 불일치 0, 자동 검사 32/32 통과 ([`docs/VERIFICATION.md`](docs/VERIFICATION.md)) |
 
 ### 문서 읽는 순서
